@@ -89,8 +89,8 @@ canvas{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 2px 
     <p class="count" id="count"></p>
   </section>
 
-  <section class="box">
-    <span class="lbl">اللقب <span class="opt">(اختياري)</span></span>
+  <section class="box" id="boxTitles">
+    <span class="lbl" id="titlesLbl">اللقب <span class="opt">(اختياري)</span></span>
     <p class="hint" id="titlesHint">اضغط على اللقب لاختياره، واضغط عليه مرة أخرى لإلغائه.</p>
     <div class="step" data-group="0"><span class="row-l">الأول</span><div class="row-r"><div class="chips" role="radiogroup" aria-label="اللقب الأول"></div></div></div>
     <div class="step" data-group="1"><span class="row-l">الثاني</span><div class="row-r"><div class="chips" role="radiogroup" aria-label="اللقب الثاني"></div><p class="rhint">إذا كان المدعو من الشيوخ.</p></div></div>
@@ -288,7 +288,10 @@ canvas{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 2px 
   function setMode(m){
     mode=m;$('modeOne').setAttribute('aria-pressed',m==='one');$('modeMany').setAttribute('aria-pressed',m==='many');
     $('boxOne').hidden=m!=='one';$('boxMany').hidden=m!=='many';
-    $('titlesHint').textContent=m==='one'?'اضغط على اللقب لاختياره، واضغط عليه مرة أخرى لإلغائه.':'اللقب المختار يُضاف إلى كل الأسماء، إلا الأسطر التي فيها لقب خاص مع «/».';
+    // Single card: titles come after the name. Batch: they become a setting above the list, applied to everyone.
+    var tb=$('boxTitles');if(m==='many')$('boxMany').before(tb);else $('boxOne').after(tb);
+    $('titlesLbl').innerHTML=m==='one'?'اللقب <span class="opt">(اختياري)</span>':'لقب يُضاف إلى الجميع <span class="opt">(اختياري)</span>';
+    $('titlesHint').textContent=m==='one'?'اضغط على اللقب لاختياره، واضغط عليه مرة أخرى لإلغائه.':'يُضاف إلى كل الأسماء في القائمة، إلا من كتبت له لقبًا خاصًا مع «/».';
     if(iosHint)iosHint.innerHTML=m==='one'?'بعد الضغط ستظهر قائمة، اختر منها <strong>«حفظ الصورة»</strong>.':'بعد الضغط ستظهر قائمة، اختر منها <strong>«حفظ الصور»</strong> لحفظها كلها مرة واحدة.';
     msg.textContent='';hideDone();changed();
   }
