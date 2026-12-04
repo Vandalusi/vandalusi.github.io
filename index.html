@@ -7,69 +7,75 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa&display=block" rel="stylesheet">
 <style>
-:root{--bg:#f3f1ec;--fg:#1f2a37;--muted:#5b6675;--panel:#ffffff;--line:#d9d4c8;--accent:#2b4766;--onacc:#ffffff;--chip:#eef1f5}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181e;--fg:#ece9e2;--muted:#a3abb7;--panel:#1e232b;--line:#353c48;--accent:#8fb0d6;--onacc:#10141a;--chip:#272d37}}
-:root[data-theme="dark"]{--bg:#15181e;--fg:#ece9e2;--muted:#a3abb7;--panel:#1e232b;--line:#353c48;--accent:#8fb0d6;--onacc:#10141a;--chip:#272d37}
+:root{--bg:#f3f1ec;--fg:#1f2a37;--muted:#5b6675;--panel:#ffffff;--line:#d9d4c8;--accent:#2b4766;--onacc:#ffffff;--chip:#eef1f5;--ok:#1f7a4d;--okbg:#e6f4ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181e;--fg:#ece9e2;--muted:#a3abb7;--panel:#1e232b;--line:#353c48;--accent:#8fb0d6;--onacc:#10141a;--chip:#272d37;--ok:#6fd39e;--okbg:#17302a}}
+:root[data-theme="dark"]{--bg:#15181e;--fg:#ece9e2;--muted:#a3abb7;--panel:#1e232b;--line:#353c48;--accent:#8fb0d6;--onacc:#10141a;--chip:#272d37;--ok:#6fd39e;--okbg:#17302a}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--fg);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;direction:rtl;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+body{background:var(--bg);color:var(--fg);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;direction:rtl;font-size:18px;padding:16px;padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-h1{font-size:20px;margin:4px 0 0;text-align:center}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
-.step b{display:block;font-size:16px;margin-bottom:10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.opt{font-weight:400;color:var(--muted);font-size:14px}
-.hint{margin:-4px 0 10px;font-size:15px;color:var(--muted);line-height:1.6}
+.top{text-align:center}
+.top h1{font-size:22px;margin:2px 0 4px}
+.top p{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.lbl{display:block;font-size:19px;font-weight:700;margin-bottom:10px}
+.opt{font-weight:400;color:var(--muted);font-size:15px}
+.hint{margin:-4px 0 12px;font-size:16px;color:var(--muted);line-height:1.6}
+.step{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0;padding-top:4px}
+.row-l{flex:0 0 58px;font-size:16px;font-weight:700;color:var(--muted);padding-top:12px}
 .step.off{opacity:.4}
 .step.off .chip{pointer-events:none}
-.chip{font:inherit;font-size:16px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--fg);cursor:pointer;min-height:44px}
-.chip[aria-pressed="true"]{background:var(--accent);color:var(--onacc);border-color:var(--accent)}
-input{width:100%;font:inherit;font-size:18px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);min-height:52px}
-input:focus{outline:2px solid var(--accent);outline-offset:1px}
-canvas{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-.dl{display:flex;gap:10px}
-.dl button{flex:1;font:inherit;font-size:18px;font-weight:700;padding:16px 10px;border-radius:12px;border:0;background:var(--accent);color:var(--onacc);cursor:pointer;min-height:56px}
-.dl button.alt{background:var(--chip);color:var(--fg);border:1px solid var(--line)}
-.dl button:disabled{opacity:.45;cursor:not-allowed}
-.msg{min-height:22px;font-size:15px;text-align:center;color:var(--muted);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.chip{font:inherit;font-size:18px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--fg);cursor:pointer;min-height:48px}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--onacc);border-color:var(--accent);font-weight:700}
+input{width:100%;font:inherit;font-size:20px;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);min-height:58px}
+input:focus{outline:none;border-color:var(--accent)}
+.pv{font-size:16px;font-weight:700;color:var(--muted);margin:4px 2px -6px}
+canvas{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.14)}
+.link{font:inherit;font-size:16px;background:none;border:0;color:var(--accent);text-decoration:underline;padding:8px;cursor:pointer;align-self:center}
+.link:disabled{opacity:.4;text-decoration:none;cursor:default}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));z-index:5}
+.bar-in{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:6px}
+.bar .msg{margin:0;font-size:15px;color:var(--muted);text-align:center;line-height:1.5}
+#png{font:inherit;font-size:20px;font-weight:700;padding:16px;border-radius:14px;border:0;background:var(--accent);color:var(--onacc);min-height:60px;cursor:pointer;width:100%}
+#png:disabled{background:var(--chip);color:var(--muted);cursor:default}
+.done{display:flex;flex-direction:column;gap:8px;align-items:stretch;background:var(--okbg);color:var(--ok);border-radius:12px;padding:12px;text-align:center;font-size:18px;font-weight:700}
+.done[hidden]{display:none}
+.done button{font:inherit;font-size:17px;font-weight:700;padding:12px;border-radius:12px;border:2px solid var(--ok);background:transparent;color:var(--ok);min-height:50px;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>بطاقة الدعوة</h1>
+  <header class="top">
+    <h1>بطاقة الدعوة</h1>
+    <p>اكتب اسم المدعو، واختر لقبه إن أردت، ثم احفظ البطاقة.</p>
+  </header>
 
-  <div class="step" data-group="0">
-    <b>١. اللقب الأول <span class="opt">(اختياري)</span></b>
-    <p class="hint">اختر واحدًا إذا أردت. لإلغاء الاختيار اضغط عليه مرة أخرى.</p>
-    <div class="chips" role="radiogroup" aria-label="اللقب الأول"></div>
-  </div>
-
-  <div class="step" data-group="1">
-    <b>٢. اللقب الثاني <span class="opt">(اختياري)</span></b>
-    <p class="hint">إذا كان المدعو من الشيوخ اختر «الشيخ».</p>
-    <div class="chips" role="radiogroup" aria-label="اللقب الثاني"></div>
-  </div>
-
-  <div class="step" data-group="2">
-    <b>٣. اللقب الثالث <span class="opt">(اختياري)</span></b>
-    <p class="hint">إذا كان يحمل شهادة أو منصبًا اختر «الدكتور» أو «الأستاذ» أو «الوزير».</p>
-    <div class="chips" role="radiogroup" aria-label="اللقب الثالث"></div>
-  </div>
-
-  <div class="step">
-    <b>٤. اكتب اسم المدعو</b>
+  <section class="box">
+    <label class="lbl" for="name">اسم المدعو</label>
     <input id="name" type="text" dir="rtl" placeholder="مثال: محمد عبدالله العلي" autocomplete="off" enterkeyhint="done">
-  </div>
+  </section>
 
+  <section class="box">
+    <span class="lbl">اللقب <span class="opt">(اختياري)</span></span>
+    <p class="hint">اضغط على اللقب لاختياره، واضغط عليه مرة أخرى لإلغائه.</p>
+    <div class="step" data-group="0"><span class="row-l">الأول</span><div class="chips" role="radiogroup" aria-label="اللقب الأول"></div></div>
+    <div class="step" data-group="1"><span class="row-l">الثاني</span><div class="chips" role="radiogroup" aria-label="اللقب الثاني"></div></div>
+    <div class="step" data-group="2"><span class="row-l">الثالث</span><div class="chips" role="radiogroup" aria-label="اللقب الثالث"></div></div>
+  </section>
+
+  <div class="pv">معاينة البطاقة</div>
   <canvas id="cv" width="1272" height="1494" aria-label="معاينة البطاقة"></canvas>
-
-  <p class="msg" id="iosHint" hidden>بعد الضغط على «حفظ في الصور» ستظهر قائمة، اختر منها <strong>«حفظ الصورة»</strong>.</p>
-  <div class="dl">
-    <button id="png" type="button" disabled>حفظ في الصور</button>
-    <button id="pdf" type="button" class="alt" disabled>تحميل PDF</button>
-  </div>
-  <p class="msg" id="msg" role="status"></p>
+  <button id="pdf" type="button" class="link" disabled>تحميل نسخة PDF</button>
 </div>
+
+<div class="bar"><div class="bar-in">
+  <div class="done" id="done" hidden>✓ تم حفظ البطاقة في «الصور»<button type="button" id="again">بطاقة جديدة لمدعو آخر</button></div>
+  <p class="msg" id="iosHint" hidden>بعد الضغط ستظهر قائمة، اختر منها <strong>«حفظ الصورة»</strong>.</p>
+  <button id="png" type="button" disabled>اكتب اسم المدعو أولًا</button>
+  <p class="msg" id="msg" role="status"></p>
+</div></div>
 
 <script>
 (function(){
@@ -122,6 +128,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 2px 
     return out;
   }
 
+  function btnLabel(){bPng.textContent=bPng.disabled?'اكتب اسم المدعو أولًا':'حفظ في الصور';var d=document.getElementById('done');if(d&&!d.hidden&&bPng.disabled)d.hidden=true}
   function draw(){
     ctx.clearRect(0,0,W,H);
     if(bg.complete&&bg.naturalWidth)ctx.drawImage(bg,0,0,W,H);
@@ -133,7 +140,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 2px 
       var pw=W*0.5,ph=bh*0.55,px=(W-pw)/2,py=by+(bh-ph)/2,r=18;
       ctx.beginPath();ctx.moveTo(px+r,py);ctx.arcTo(px+pw,py,px+pw,py+ph,r);ctx.arcTo(px+pw,py+ph,px,py+ph,r);ctx.arcTo(px,py+ph,px,py,r);ctx.arcTo(px,py,px+pw,py,r);ctx.closePath();ctx.stroke();
       ctx.fillStyle='#8a9bb0';ctx.font='40px "Aref Ruqaa"';ctx.fillText('اسم المدعو هنا',W/2,py+ph/2);ctx.restore();
-      bPng.disabled=bPdf.disabled=true;return;
+      bPng.disabled=bPdf.disabled=true;btnLabel();return;
     }
     ctx.textBaseline='alphabetic';
     // Measure the real ink: draw off-screen and find the inked pixels. Browsers (iPhones especially)
@@ -165,7 +172,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 2px 
     var y0=by+(bh-bk.h)/2+bk.top;
     ctx.fillStyle='#3d4c5f';ctx.font=size+'px "Aref Ruqaa"';
     ls.forEach(function(l,i){ctx.fillText(l,W/2,y0+i*bk.lh)});
-    bPng.disabled=bPdf.disabled=!ready;
+    bPng.disabled=bPdf.disabled=!ready;btnLabel();
   }
 
   nameEl.addEventListener('input',function(){draw()});
@@ -234,7 +241,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 2px 
       var f=null;
       try{if(navigator.share&&navigator.canShare){f=fileNow();if(!navigator.canShare({files:[f]}))f=null}}catch(e){f=null}
       if(f){
-        navigator.share({files:[f]}).then(function(){msg.textContent='تم ✓ ستجد البطاقة في تطبيق «الصور».'}).catch(function(e){
+        navigator.share({files:[f]}).then(function(){msg.textContent='';showDone()}).catch(function(e){
           if(e&&e.name==='AbortError'){msg.textContent='لم تُحفظ البطاقة. اضغط الزر مرة أخرى ثم اختر «حفظ الصورة».';return}
           msg.textContent='تعذّر الحفظ. افتح الرابط في متصفح Safari ثم اضغط الزر.';
         });
@@ -245,6 +252,15 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 2px 
     blobOf('image/png').then(function(b){save(b,fname('png'))});
   };
   bPdf.onclick=function(){blobOf('image/jpeg',0.95).then(function(b){return b.arrayBuffer()}).then(function(ab){save(pdfFrom(new Uint8Array(ab),W,H),fname('pdf'))})};
+
+  var doneEl=document.getElementById('done');
+  function showDone(){doneEl.hidden=false;if(iosHint)iosHint.hidden=true}
+  document.getElementById('again').onclick=function(){
+    doneEl.hidden=true;if(isIOS&&iosHint)iosHint.hidden=false;msg.textContent='';
+    nameEl.value='';picks=['','',''];paint();draw();
+    window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){nameEl.focus()},300);
+  };
+  nameEl.addEventListener('input',function(){if(!doneEl.hidden){doneEl.hidden=true;if(isIOS&&iosHint)iosHint.hidden=false}});
 
   draw();
 })();
