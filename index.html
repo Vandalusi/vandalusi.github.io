@@ -50,7 +50,24 @@ input{min-height:58px}
 textarea{min-height:190px;line-height:1.7;resize:vertical}
 input:focus,textarea:focus{outline:none;border-color:var(--accent)}
 .count{margin:8px 2px 0;font-size:15px;color:var(--muted)}
-.pv{font-size:16px;font-weight:700;color:var(--muted);margin:4px 2px -6px}
+.pv{font-size:16px;font-weight:700;color:var(--muted);margin:4px 2px -6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pv-tip{font-weight:400;font-size:14px}
+canvas{cursor:zoom-in}
+.check{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.check[hidden]{display:none}
+.check-h{margin:0 0 8px;font-size:15px;color:var(--muted)}
+.checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:340px;overflow:auto}
+.checklist button{width:100%;text-align:right;font:inherit;font-size:17px;line-height:1.5;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;display:flex;gap:10px;align-items:baseline}
+.checklist button[aria-current="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--chip)}
+.checklist .n{color:var(--muted);font-size:15px;min-width:1.6em}
+.viewer{position:fixed;inset:0;background:rgba(10,14,20,.88);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.viewer[hidden]{display:none}
+.vtip{margin:0;color:#fff;font-size:16px;opacity:.85;text-align:center;line-height:1.5}
+.vbox{max-width:100%;max-height:calc(100% - 130px);overflow:auto;border-radius:10px;-webkit-overflow-scrolling:touch}
+.viewer img{display:block;max-width:100%;max-height:calc(100vh - 170px);object-fit:contain;border-radius:10px;box-shadow:0 6px 30px rgba(0,0,0,.5);cursor:zoom-in}
+.viewer img.zoomed{max-width:none;max-height:none;width:230%;cursor:zoom-out;border-radius:0}
+.vbox:has(img.zoomed){width:100%;height:calc(100% - 130px)}
+.viewer button{font:inherit;font-size:19px;font-weight:700;padding:12px 40px;border-radius:12px;border:0;background:#fff;color:#1f2a37;min-height:54px;cursor:pointer}
 canvas{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.14)}
 .small{font:inherit;font-size:16px;font-weight:600;align-self:center;padding:10px 22px;border-radius:12px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);min-height:46px;cursor:pointer}
 .small:disabled{opacity:.4;cursor:default}
@@ -87,6 +104,10 @@ canvas{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 2px 
     <p class="hint">اكتب كل اسم في سطر. للقب خاص بشخص واحد اكتبه قبل اسمه مع «/»، مثل: الشيخ / فيصل سعود.</p>
     <textarea id="names" dir="rtl" placeholder="محمد عبدالله العلي&#10;خالد يوسف المطيري&#10;الشيخ / فيصل سعود الحمود" autocomplete="off"></textarea>
     <p class="count" id="count"></p>
+    <div class="check" id="checkWrap" hidden>
+      <p class="check-h">هكذا ستظهر البطاقات — اضغط على أي سطر لمعاينته:</p>
+      <ol class="checklist" id="checklist"></ol>
+    </div>
   </section>
 
   <section class="box" id="boxTitles">
@@ -97,9 +118,15 @@ canvas{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 2px 
     <div class="step" data-group="2"><span class="row-l">الثالث</span><div class="row-r"><div class="chips" role="radiogroup" aria-label="اللقب الثالث"></div><p class="rhint">إذا كان يحمل شهادة أو منصبًا.</p></div></div>
   </section>
 
-  <div class="pv" id="pvLabel">معاينة البطاقة</div>
-  <canvas id="cv" width="1272" height="1494" aria-label="معاينة البطاقة"></canvas>
+  <div class="pv"><span id="pvLabel">معاينة البطاقة</span><span class="pv-tip">اضغط على البطاقة لتكبيرها</span></div>
+  <canvas id="cv" width="1272" height="1494" aria-label="معاينة البطاقة، اضغط لتكبيرها" role="button" tabindex="0"></canvas>
   <button id="pdf" type="button" class="small" disabled>تحميل PDF</button>
+</div>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="البطاقة مكبرة">
+  <p class="vtip" id="viewerTip">اضغط على البطاقة لتكبير الاسم</p>
+  <div class="vbox" id="vbox" dir="ltr"><img id="viewerImg" alt="البطاقة مكبرة"></div>
+  <button type="button" id="viewerClose">إغلاق</button>
 </div>
 
 <div class="bar"><div class="bar-in">
@@ -123,7 +150,7 @@ canvas{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 2px 
   var scr=document.createElement('canvas');scr.width=W;var sx=scr.getContext('2d',{willReadFrequently:true});
   var nameEl=$('name'),namesEl=$('names'),countEl=$('count'),msg=$('msg'),bPng=$('png'),bPdf=$('pdf');
   var doneEl=$('done'),doneText=$('doneText'),againBtn=$('again'),iosHint=$('iosHint');
-  var mode='one',picks=['','',''],ready=false,bg=new Image();
+  var mode='one',picks=['','',''],ready=false,bg=new Image(),sel=0;
   var steps=[].slice.call(document.querySelectorAll('.step[data-group]'));
   var isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   var inClaude=!!(window.claude&&window.claude.use);
@@ -162,7 +189,7 @@ canvas{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 2px 
   }
   function batchNames(){return namesEl.value.split(/\n+/).map(function(s){return s.trim()}).filter(Boolean)}
   function hasInput(){return mode==='one'?!!nameEl.value.trim():batchNames().length>0}
-  function previewText(){return mode==='one'?compose(nameEl.value):compose(batchNames()[0]||'')}
+  function previewText(){var n=batchNames();if(sel>=n.length)sel=0;return mode==='one'?compose(nameEl.value):compose(n[sel]||'')}
 
   // ---------- drawing ----------
   function lines(c,t,size,maxW){
@@ -279,14 +306,14 @@ canvas{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 2px 
     else bPng.textContent='حفظ كل البطاقات ('+ar(Math.min(n,MAX_BATCH))+')';
     bPdf.disabled=empty||(mode==='many'&&prep.busy);
     countEl.textContent=n?('عدد الأسماء: '+ar(n)+(n>MAX_BATCH?' — سيُحفظ أول '+ar(MAX_BATCH)+' فقط في كل مرة':'')):'';
-    $('pvLabel').textContent=mode==='many'?'معاينة أول بطاقة':'معاينة البطاقة';
+    $('pvLabel').textContent=mode==='many'&&n?('معاينة البطاقة رقم '+ar(sel+1)):'معاينة البطاقة';
     if(empty&&!doneEl.hidden)hideDone();
   }
-  function changed(){render(ctx,previewText());if(!doneEl.hidden)hideDone();if(mode==='many')schedulePrep();else updateUI()}
+  function changed(){if(mode==='many')buildList();render(ctx,previewText());if(!doneEl.hidden)hideDone();if(mode==='many')schedulePrep();else updateUI()}
   function hideDone(){doneEl.hidden=true;if(isIOS&&iosHint)iosHint.hidden=false}
   function showDone(text,againLabel){doneText.textContent=text;againBtn.textContent=againLabel;doneEl.hidden=false;if(iosHint)iosHint.hidden=true;msg.textContent=''}
   function setMode(m){
-    mode=m;$('modeOne').setAttribute('aria-pressed',m==='one');$('modeMany').setAttribute('aria-pressed',m==='many');
+    mode=m;sel=0;$('modeOne').setAttribute('aria-pressed',m==='one');$('modeMany').setAttribute('aria-pressed',m==='many');
     $('boxOne').hidden=m!=='one';$('boxMany').hidden=m!=='many';
     // Single card: titles come after the name. Batch: they become a setting above the list, applied to everyone.
     var tb=$('boxTitles');if(m==='many')$('boxMany').before(tb);else $('boxOne').after(tb);
@@ -301,6 +328,48 @@ canvas{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 2px 
   namesEl.addEventListener('input',changed);
   // On the phone keyboard, «تم» / Enter saves straight away (single card).
   nameEl.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();nameEl.blur();bPng.click()}});
+
+  // ---------- batch checklist: every card exactly as it will appear ----------
+  var listEl=$('checklist'),checkWrap=$('checkWrap');
+  function buildList(){
+    if(!false){checkWrap.hidden=true;return}
+    var names=batchNames().slice(0,MAX_BATCH);
+    if(sel>=names.length)sel=0;
+    checkWrap.hidden=!names.length;
+    listEl.textContent='';
+    names.forEach(function(raw,i){
+      var li=document.createElement('li'),b=document.createElement('button'),n=document.createElement('span'),t=document.createElement('span');
+      b.type='button';n.className='n';n.textContent=ar(i+1)+'.';t.textContent=compose(raw);
+      b.appendChild(n);b.appendChild(t);
+      if(i===sel)b.setAttribute('aria-current','true');
+      b.onclick=function(){
+        sel=i;[].forEach.call(listEl.querySelectorAll('button'),function(x,k){x.setAttribute('aria-current',k===i?'true':'false')});
+        render(ctx,previewText());updateUI();cv.scrollIntoView({block:'start',behavior:'smooth'});
+      };
+      li.appendChild(b);listEl.appendChild(li);
+    });
+  }
+
+  // ---------- tap the card to see it full screen ----------
+  var viewer=$('viewer'),viewerImg=$('viewerImg'),lastFocusV=null;
+  function openViewer(){
+    if(!ready)return;
+    lastFocusV=document.activeElement;
+    viewerImg.src=cv.toDataURL('image/jpeg',0.92);viewer.hidden=false;document.body.style.overflow='hidden';$('viewerClose').focus();
+  }
+  function closeViewer(){viewerImg.classList.remove('zoomed');vbox.style.width='';vbox.style.height='';$('viewerTip').textContent='اضغط على البطاقة لتكبير الاسم';viewer.hidden=true;viewerImg.removeAttribute('src');document.body.style.overflow='';if(lastFocusV&&lastFocusV.focus)lastFocusV.focus()}
+  cv.addEventListener('click',openViewer);
+  cv.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openViewer()}});
+  viewer.addEventListener('click',function(e){if(e.target===viewer)closeViewer()});
+  $('viewerClose').onclick=closeViewer;
+  var vbox=$('vbox');
+  viewerImg.addEventListener('click',function(){
+    var z=viewerImg.classList.toggle('zoomed');
+    $('viewerTip').textContent=z?'اسحب يمينًا ويسارًا لقراءة الاسم كاملًا • اضغط للتصغير':'اضغط على البطاقة لتكبير الاسم';
+    if(z){vbox.style.width='100%';vbox.style.height='calc(100% - 130px)';vbox.scrollTop=0;vbox.scrollLeft=vbox.scrollWidth-vbox.clientWidth}
+    else{vbox.style.width='';vbox.style.height=''}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!viewer.hidden)closeViewer()});
 
   function focusField(){
     var f=mode==='one'?nameEl:namesEl;
