@@ -196,7 +196,21 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;cursor:zoom-in;bo
     if(raw.indexOf('/')>=0)return raw.split('/').map(function(s){return s.trim()}).filter(Boolean).join(' / ');
     var tt=titleText();return (tt?tt+' / ':'')+raw;
   }
-  function batchNames(){return namesEl.value.split(/\n+/).map(function(s){return s.trim()}).filter(Boolean)}
+  // Pasted lists often carry «1.», «١-», «•», «-» or invisible characters; strip them, and skip repeated names.
+  var dupCount=0;
+  function cleanLine(s){
+    return s.replace(/[​-‏‪-‮⁦-⁩﻿]/g,'')
+            .replace(/^\s*(?:[\-–—•·*▪◦]+|[0-9٠-٩۰-۹]+\s*[.)\-–:،]+|[0-9٠-٩۰-۹]+\s+(?=[؀-ۿ]))\s*/,'')
+            .replace(/\s+/g,' ').trim();
+  }
+  function batchNames(){
+    var seen={},out=[];dupCount=0;
+    namesEl.value.split(/\n+/).forEach(function(s){
+      s=cleanLine(s);if(!s)return;
+      var k=s.replace(/\s*\/\s*/g,'/');if(seen[k]){dupCount++;return}seen[k]=1;out.push(s);
+    });
+    return out;
+  }
   function hasInput(){return mode==='one'?!!nameEl.value.trim():batchNames().length>0}
   function previewText(){var n=batchNames();if(sel>=n.length)sel=0;return mode==='one'?compose(nameEl.value):compose(n[sel]||'')}
 
@@ -314,7 +328,7 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;cursor:zoom-in;bo
     else if(prep.busy){if(bPng.textContent.indexOf('جارٍ')<0)bPng.textContent='جارٍ تجهيز البطاقات…'}
     else bPng.textContent='حفظ كل البطاقات ('+ar(Math.min(n,MAX_BATCH))+')';
     bPdf.disabled=empty||(mode==='many'&&prep.busy);
-    countEl.textContent=n?('عدد الأسماء: '+ar(n)+(n>MAX_BATCH?' — سيُحفظ أول '+ar(MAX_BATCH)+' فقط في كل مرة':'')):'';
+    countEl.textContent=n?('عدد الأسماء: '+ar(n)+(dupCount?(dupCount===1?' — تم تجاهل اسم مكرر':' — تم تجاهل '+ar(dupCount)+' أسماء مكررة'):'')+(n>MAX_BATCH?' — سيُحفظ أول '+ar(MAX_BATCH)+' فقط في كل مرة':'')):'';
     $('pvLabel').textContent=mode==='many'&&n?('معاينة البطاقة رقم '+ar(sel+1)):'معاينة البطاقة';
     if(empty&&!doneEl.hidden)hideDone();
   }
