@@ -332,9 +332,9 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;cursor:zoom-in;bo
     $('pvLabel').textContent=mode==='many'&&n?('معاينة البطاقة رقم '+ar(sel+1)):'معاينة البطاقة';
     if(empty&&!doneEl.hidden)hideDone();
   }
-  function changed(){if(mode==='many')buildList();render(ctx,previewText());if(!doneEl.hidden)hideDone();if(mode==='many')schedulePrep();else updateUI()}
+  function changed(){if(mode==='many')buildList();render(ctx,previewText());if(!doneEl.hidden)hideDone();if(mode==='many')schedulePrep();else updateUI();saveDraft()}
   function hideDone(){doneEl.hidden=true;if(isIOS&&iosHint)iosHint.hidden=false}
-  function showDone(text,againLabel){doneText.textContent=text;againBtn.textContent=againLabel;doneEl.hidden=false;if(iosHint)iosHint.hidden=true;msg.textContent=''}
+  function showDone(text,againLabel){clearDraft();doneText.textContent=text;againBtn.textContent=againLabel;doneEl.hidden=false;if(iosHint)iosHint.hidden=true;msg.textContent=''}
   function setMode(m){
     mode=m;sel=0;$('modeOne').setAttribute('aria-pressed',m==='one');$('modeMany').setAttribute('aria-pressed',m==='many');
     $('boxOne').hidden=m!=='one';$('boxMany').hidden=m!=='many';
@@ -345,6 +345,28 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;cursor:zoom-in;bo
     if(iosHint)iosHint.innerHTML=m==='one'?'بعد الضغط ستظهر قائمة، اختر منها <strong>«حفظ الصورة»</strong>.':'بعد الضغط ستظهر قائمة، اختر منها <strong>«حفظ الصور»</strong> لحفظها كلها مرة واحدة.';
     msg.textContent='';hideDone();changed();
   }
+  // ---------- remember unsaved work on this phone (until it is saved) ----------
+  var DKEY='inv-draft-v1',saveT=null,restoring=false;
+  function saveDraft(){
+    if(restoring)return;clearTimeout(saveT);
+    saveT=setTimeout(function(){try{
+      if(!nameEl.value.trim()&&!namesEl.value.trim())localStorage.removeItem(DKEY);
+      else localStorage.setItem(DKEY,JSON.stringify({mode:mode,name:nameEl.value,names:namesEl.value,picks:picks}));
+    }catch(e){}},300);
+  }
+  function clearDraft(){clearTimeout(saveT);try{localStorage.removeItem(DKEY)}catch(e){}}
+  function restoreDraft(){
+    try{
+      var d=JSON.parse(localStorage.getItem(DKEY)||'null');if(!d||typeof d!=='object')return false;
+      restoring=true;
+      nameEl.value=typeof d.name==='string'?d.name:'';namesEl.value=typeof d.names==='string'?d.names:'';
+      if(Array.isArray(d.picks))picks=[0,1,2].map(function(g){var v=d.picks[g];return GROUPS[g].indexOf(v)>=0?v:''});
+      paint();if(d.mode==='many')setMode('many');
+      restoring=false;
+      return !!(nameEl.value.trim()||namesEl.value.trim());
+    }catch(e){restoring=false;return false}
+  }
+
   $('modeOne').onclick=function(){setMode('one')};
   $('modeMany').onclick=function(){setMode('many')};
   nameEl.addEventListener('input',changed);
@@ -484,6 +506,8 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;cursor:zoom-in;bo
   };
   paintTheme();
 
+  var restored=restoreDraft();
+  if(restored)msg.textContent='أعدنا ما كتبته في المرة السابقة.';
   fontReady.then(function(){bg.onload=function(){ready=true;changed()};bg.src=IMG});
   render(ctx,'');updateUI();
 })();
