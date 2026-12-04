@@ -66,6 +66,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 2px 
 
   <canvas id="cv" width="1272" height="1494" aria-label="معاينة البطاقة"></canvas>
 
+  <p class="msg" id="iosHint" hidden>بعد الضغط على «حفظ في الصور» ستظهر قائمة، اختر منها <strong>«حفظ الصورة»</strong>.</p>
   <div class="dl">
     <button id="png" type="button" disabled>حفظ في الصور</button>
     <button id="pdf" type="button" class="alt" disabled>تحميل PDF</button>
@@ -212,25 +213,29 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 2px 
   // because phones only allow the share sheet straight from the tap.
   var isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   // iPhone: share sheet has "Save Image" -> Photos. Android: a normal download already shows up in the Gallery.
-  var shareOK=isIOS&&!!(navigator.share&&navigator.canShare),ready_file=null,prepT=null;
-  function prepare(){
-    ready_file=null;clearTimeout(prepT);
-    if(!shareOK||!text())return;
-    prepT=setTimeout(function(){
-      blobOf('image/jpeg',0.92).then(function(b){
-        try{var f=new File([b],fname('jpg'),{type:'image/jpeg'});if(navigator.canShare({files:[f]}))ready_file=f}catch(e){}
-      });
-    },250);
+  // The picture is made at the moment of the tap (synchronously), so the iPhone always
+  // allows the save menu, however quickly the button is pressed.
+  function fileNow(){
+    var d=cv.toDataURL('image/jpeg',0.92),bin=atob(d.split(',')[1]),u=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    return new File([u],fname('jpg'),{type:'image/jpeg'});
   }
-  var _draw=draw;draw=function(){_draw();prepare()};
+  var inClaude=!!(window.claude&&window.claude.use);
+  var iosHint=document.getElementById('iosHint');
+  if(isIOS&&iosHint)iosHint.hidden=false;
   bPng.onclick=function(){
     msg.textContent='';
-    if(ready_file){
-      navigator.share({files:[ready_file]}).then(function(){msg.textContent='تم ✓'}).catch(function(e){
-        if(e&&e.name==='AbortError')return;
-        blobOf('image/png').then(function(b){save(b,fname('png'))});
-      });
-      return;
+    if(isIOS){
+      var f=null;
+      try{if(navigator.share&&navigator.canShare){f=fileNow();if(!navigator.canShare({files:[f]}))f=null}}catch(e){f=null}
+      if(f){
+        navigator.share({files:[f]}).then(function(){msg.textContent='تم ✓ ستجد البطاقة في تطبيق «الصور».'}).catch(function(e){
+          if(e&&e.name==='AbortError'){msg.textContent='لم تُحفظ البطاقة. اضغط الزر مرة أخرى ثم اختر «حفظ الصورة».';return}
+          msg.textContent='تعذّر الحفظ. افتح الرابط في متصفح Safari ثم اضغط الزر.';
+        });
+        return;
+      }
+      if(!inClaude){msg.textContent='هذا المتصفح لا يسمح بالحفظ في الصور. افتح الرابط في متصفح Safari ثم اضغط الزر.';return}
     }
     blobOf('image/png').then(function(b){save(b,fname('png'))});
   };
