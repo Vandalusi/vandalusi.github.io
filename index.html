@@ -22,8 +22,6 @@ h1{font-size:20px;margin:4px 0 0;text-align:center}
 .hint{margin:-4px 0 10px;font-size:15px;color:var(--muted);line-height:1.6}
 .step.off{opacity:.4}
 .step.off .chip{pointer-events:none}
-.result{margin-top:12px;padding:12px;border-radius:10px;background:var(--chip);display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--muted)}
-.result strong{font-size:19px;color:var(--fg);line-height:1.6}
 .chip{font:inherit;font-size:16px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--fg);cursor:pointer;min-height:44px}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--onacc);border-color:var(--accent)}
 input{width:100%;font:inherit;font-size:18px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);min-height:52px}
@@ -61,7 +59,6 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 2px 
   <div class="step">
     <b>٤. اكتب اسم المدعو</b>
     <input id="name" type="text" dir="rtl" placeholder="مثال: محمد عبدالله العلي" autocomplete="off" enterkeyhint="done">
-    <div class="result" aria-live="polite"><span>هكذا سيظهر في البطاقة:</span><strong id="resultText">—</strong></div>
   </div>
 
   <canvas id="cv" width="1272" height="1494" aria-label="معاينة البطاقة"></canvas>
@@ -86,7 +83,6 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 2px 
   var bPng=document.getElementById('png'),bPdf=document.getElementById('pdf');
   var picks=['','',''],ready=false,bg=new Image();
   var steps=[].slice.call(document.querySelectorAll('.step[data-group]'));
-  var resultEl=document.getElementById('resultText');
 
   function sayed(){return picks[0]==='السيد'}
   function paint(){
@@ -127,8 +123,6 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 2px 
   }
 
   function draw(){
-    var tt0=titleText(),nm0=nameEl.value.trim();
-    resultEl.textContent=nm0?(tt0?tt0+' / ':'')+nm0:(tt0?tt0+' / …':'—');
     ctx.clearRect(0,0,W,H);
     if(bg.complete&&bg.naturalWidth)ctx.drawImage(bg,0,0,W,H);
     var t=text(),bx=W*0.08,bw=W*0.84,by=H*0.045,bh=H*0.13;
