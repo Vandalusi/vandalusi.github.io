@@ -332,7 +332,7 @@ canvas{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 2px 
   // ---------- batch checklist: every card exactly as it will appear ----------
   var listEl=$('checklist'),checkWrap=$('checkWrap');
   function buildList(){
-    if(!false){checkWrap.hidden=true;return}
+    if(!true){checkWrap.hidden=true;return}
     var names=batchNames().slice(0,MAX_BATCH);
     if(sel>=names.length)sel=0;
     checkWrap.hidden=!names.length;
