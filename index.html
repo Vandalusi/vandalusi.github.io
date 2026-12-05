@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vandalusi.github.io/">
 <meta property="og:title" content="بطاقة دعوة زفاف هادي وراكان">
-<meta property="og:description" content="اكتب اسم المدعو واحفظ البطاقة في هاتفك.">
+<meta property="og:description" content="اكتب أسماء المدعوين واحفظ بطاقاتهم في هاتفك.">
 <meta property="og:image" content="https://vandalusi.github.io/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -87,6 +87,44 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;cursor:zoom-in;bo
 .sheet p{margin:0;color:var(--muted);text-align:center}
 .sheet ol{margin:4px 0 6px;padding-inline-start:22px;display:flex;flex-direction:column;gap:8px}
 .sheet ol svg{width:20px;height:20px;vertical-align:-4px;color:var(--accent)}
+/* ---- one list of guests, iOS inset-grouped style ---- */
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin:0 16px 6px;font-size:13px;color:var(--muted);text-transform:none}
+.sec-h b{font-weight:400}
+.glist{list-style:none;margin:0;padding:0;background:var(--panel);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.grow{display:flex;align-items:flex-start;gap:10px;padding:10px 14px 10px 10px;position:relative}
+.grow+.grow::before{content:"";position:absolute;top:0;left:0;right:46px;border-top:.5px solid var(--line)}
+.gnum{flex:0 0 24px;font-size:15px;color:var(--faint);padding-top:13px;text-align:center;font-variant-numeric:tabular-nums}
+.gmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.gfield{position:relative}
+.gfield input{min-height:48px;font-size:19px;padding:10px 12px 10px 42px;background:transparent;border-radius:10px}
+.gfield input:focus{background:var(--fill);box-shadow:none}
+.gclear{position:absolute;left:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;color:var(--faint);display:none;place-items:center;cursor:pointer;padding:0}
+.gclear svg{width:19px;height:19px}
+.grow.has .gclear{display:grid}
+.gtitle{align-self:flex-start;font:inherit;font-size:15px;font-weight:600;border:0;border-radius:999px;padding:7px 14px;min-height:36px;cursor:pointer;background:var(--seg);color:var(--accent);display:none;align-items:center;gap:6px;margin-inline-start:6px}
+.grow.has .gtitle{display:inline-flex}
+.gtitle.set{background:var(--accent);color:var(--onacc)}
+.gtitle svg{width:13px;height:13px}
+.gdup{display:none;font-size:13px;color:#ff9f0a;margin-inline-start:12px}
+.grow.dup .gdup{display:block}
+.grow.cur .gnum{color:var(--accent);font-weight:700}
+.foot{margin:8px 16px 0;font-size:13px;color:var(--muted);line-height:1.55}
+.tsheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.tsheet[hidden]{display:none}
+.tsheet-in{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:14px 14px 0 0;padding:8px 16px calc(18px + env(safe-area-inset-bottom,0px));animation:up .28s cubic-bezier(.2,.8,.2,1)}
+:root:not([data-theme="light"]) .tsheet-in{background:#1c1c1e}
+:root:not([data-theme="light"]) .tsheet-in .box{background:#2c2c2e}
+:root:not([data-theme="light"]) .tsheet-in .chip:not([aria-pressed="true"]){background:#3a3a3c}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--faint);margin:0 auto 6px}
+.tnav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:44px;margin-bottom:6px}
+.tnav h2{margin:0;font-size:17px;font-weight:600;text-align:center}
+.tnav .done-btn{grid-column:3;justify-self:end;font:inherit;font-size:17px;font-weight:700;border:0;background:none;color:var(--accent);padding:8px 4px;min-height:44px;cursor:pointer}
+.tfor{margin:0 4px 12px;text-align:center;color:var(--muted);font-size:15px}
+.tfor b{color:var(--fg);font-weight:600}
+.tall:disabled{opacity:.4}
+.tall{width:100%;margin-top:14px;font:inherit;font-size:16px;font-weight:600;border:0;border-radius:12px;padding:13px;min-height:50px;background:var(--panel);color:var(--accent);cursor:pointer}
+:root:not([data-theme="light"]) .tall{background:#2c2c2e}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line);padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));z-index:5}
 .bar-in{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
 .bar .msg{margin:0;font-size:14px;color:var(--muted);text-align:center;line-height:1.5}
@@ -112,39 +150,16 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;cursor:zoom-in;bo
   <header class="top">
     <button type="button" class="theme" id="themeBtn" aria-label="تبديل الوضع الفاتح والداكن"></button>
     <h1>بطاقة الدعوة</h1>
-    <p>اكتب اسم المدعو، واختر لقبه إن أردت، ثم احفظ البطاقة.</p>
+    <p>اكتب اسم المدعو أو عدة أسماء، واختر لقب كل واحد إن أردت، ثم احفظ.</p>
   </header>
 
-  <div class="seg" role="group" aria-label="طريقة الإنشاء">
-    <button type="button" id="modeOne" aria-pressed="true">بطاقة واحدة</button>
-    <button type="button" id="modeMany" aria-pressed="false">عدة بطاقات معًا</button>
-  </div>
-
-  <section class="box" id="boxOne">
-    <label class="lbl" for="name">اسم المدعو</label>
-    <input id="name" type="text" dir="rtl" placeholder="مثال: محمد عبدالله العلي" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+  <section>
+    <div class="sec-h"><span>المدعوون</span><b id="count"></b></div>
+    <ul class="glist" id="glist" aria-label="أسماء المدعوين"></ul>
+    <p class="foot">بعد كل اسم اضغط <b>«التالي»</b> في لوحة المفاتيح لإضافة اسم آخر. لاختيار لقب، اضغط الزر تحت الاسم.</p>
   </section>
 
-  <section class="box" id="boxMany" hidden>
-    <label class="lbl" for="names">أسماء المدعوين</label>
-    <p class="hint">اكتب كل اسم في سطر. للقب خاص بشخص واحد اكتبه قبل اسمه مع «/»، مثل: الشيخ / فيصل سعود.</p>
-    <textarea id="names" dir="rtl" placeholder="محمد عبدالله العلي&#10;خالد يوسف المطيري&#10;الشيخ / فيصل سعود الحمود" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
-    <p class="count" id="count"></p>
-    <div class="check" id="checkWrap" hidden>
-      <p class="check-h">هكذا ستظهر البطاقات — اضغط على أي سطر لمعاينته:</p>
-      <ol class="checklist" id="checklist"></ol>
-    </div>
-  </section>
-
-  <section class="box" id="boxTitles">
-    <span class="lbl" id="titlesLbl">اللقب <span class="opt">(اختياري)</span></span>
-    <p class="hint" id="titlesHint">اضغط على اللقب لاختياره، واضغط عليه مرة أخرى لإلغائه.</p>
-    <div class="step" data-group="0"><span class="row-l">الأول</span><div class="row-r"><div class="chips" role="radiogroup" aria-label="اللقب الأول"></div></div></div>
-    <div class="step" data-group="1"><span class="row-l">الثاني</span><div class="row-r"><div class="chips" role="radiogroup" aria-label="اللقب الثاني"></div><p class="rhint">إذا كان المدعو من الشيوخ.</p></div></div>
-    <div class="step" data-group="2"><span class="row-l">الثالث</span><div class="row-r"><div class="chips" role="radiogroup" aria-label="اللقب الثالث"></div><p class="rhint">إذا كان يحمل شهادة أو منصبًا.</p></div></div>
-  </section>
-
-  <div class="pv"><span id="pvLabel">معاينة البطاقة</span><span class="pv-tip">اضغط على البطاقة لتكبيرها</span></div>
+  <div class="pv"><span id="pvLabel">معاينة البطاقة</span><span class="pv-tip">اضغط على أي اسم لمعاينته • اضغط على البطاقة لتكبيرها</span></div>
   <canvas id="cv" width="1272" height="1494" aria-label="معاينة البطاقة، اضغط لتكبيرها" role="button" tabindex="0"></canvas>
   <button id="pdf" type="button" class="small" disabled>تحميل PDF</button>
   <button id="a2hs" type="button" class="link" hidden>أضفها إلى الشاشة الرئيسية</button>
@@ -160,6 +175,19 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;cursor:zoom-in;bo
     <li>اضغط <strong>«إضافة»</strong>.</li>
   </ol>
   <button type="button" id="a2hsClose" class="small">حسنًا</button>
+</div></div>
+
+<div class="tsheet" id="tsheet" hidden role="dialog" aria-modal="true" aria-labelledby="tsheetH"><div class="tsheet-in">
+  <div class="grab"></div>
+  <div class="tnav"><h2 id="tsheetH" style="grid-column:2">اللقب</h2><button type="button" class="done-btn" id="tDone">تم</button></div>
+  <p class="tfor" id="tFor"></p>
+  <section class="box" id="boxTitles">
+    <p class="hint" style="margin-top:0">اضغط على اللقب لاختياره، واضغط عليه مرة أخرى لإلغائه.</p>
+    <div class="step" data-group="0"><span class="row-l">الأول</span><div class="row-r"><div class="chips" role="radiogroup" aria-label="اللقب الأول"></div></div></div>
+    <div class="step" data-group="1"><span class="row-l">الثاني</span><div class="row-r"><div class="chips" role="radiogroup" aria-label="اللقب الثاني"></div><p class="rhint">إذا كان المدعو من الشيوخ.</p></div></div>
+    <div class="step" data-group="2"><span class="row-l">الثالث</span><div class="row-r"><div class="chips" role="radiogroup" aria-label="اللقب الثالث"></div><p class="rhint">إذا كان يحمل شهادة أو منصبًا.</p></div></div>
+  </section>
+  <button type="button" class="tall" id="tAll">استخدمه أيضًا لكل اسم بلا لقب</button>
 </div></div>
 
 <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="البطاقة مكبرة">
@@ -187,62 +215,149 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;cursor:zoom-in;bo
   var cv=$('cv'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
   var bcv=document.createElement('canvas');bcv.width=W;bcv.height=H;var bctx=bcv.getContext('2d');
   var scr=document.createElement('canvas');scr.width=W;var sx=scr.getContext('2d',{willReadFrequently:true});
-  var nameEl=$('name'),namesEl=$('names'),countEl=$('count'),msg=$('msg'),bPng=$('png'),bPdf=$('pdf');
+  var countEl=$('count'),msg=$('msg'),bPng=$('png'),bPdf=$('pdf'),glist=$('glist');
   var doneEl=$('done'),doneText=$('doneText'),againBtn=$('again'),iosHint=$('iosHint');
-  var mode='one',picks=['','',''],ready=false,bg=new Image(),sel=0;
-  var steps=[].slice.call(document.querySelectorAll('.step[data-group]'));
+  var ready=false,bg=new Image();
   var isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   var inClaude=!!(window.claude&&window.claude.use);
   var ar=function(n){try{return n.toLocaleString('ar')}catch(e){return String(n)}};
   function cards(n){return n===1?'بطاقة واحدة':n===2?'بطاقتين':(n%100>=3&&n%100<=10)?ar(n)+' بطاقات':ar(n)+' بطاقة'}
 
-  // ---------- titles ----------
-  function sayed(){return picks[0]==='السيد'}
+  // ---------- the guest list: one row per guest, the last row is always empty and ready ----------
+  var rows=[],cur=0,uid=0;
+  function newRow(name,picks){return {id:++uid,name:name||'',picks:picks?picks.slice():['','','']}}
+  function titleOf(p){return p.filter(Boolean).join(' ')}
+  // Pasted lists often carry «1.», «١-», «•», «-» or invisible characters; strip them.
+  function cleanLine(s){
+    return s.replace(/[​-‏‪-‮⁦-⁩﻿]/g,'')
+            .replace(/^\s*(?:[\-–—•·*▪◦]+|[0-9٠-٩۰-۹]+\s*[.)\-–:،]+|[0-9٠-٩۰-۹]+\s+(?=[؀-ۿ]))\s*/,'')
+            .replace(/\s+/g,' ').trim();
+  }
+  // A name typed with its own «/» (e.g. «الشيخ / فيصل») keeps that title; otherwise the row's titles go first.
+  function compose(r){
+    var raw=cleanLine(r.name||'');if(!raw)return '';
+    if(raw.indexOf('/')>=0)return raw.split('/').map(function(s){return s.trim()}).filter(Boolean).join(' / ');
+    var tt=titleOf(r.picks);return (tt?tt+' / ':'')+raw;
+  }
+  // The guests that get a card: named rows, each card only once.
+  var dupIds={};
+  function guests(){
+    var seen={},out=[];dupIds={};
+    rows.forEach(function(r){
+      var t=compose(r);if(!t)return;
+      var k=t.replace(/\s*\/\s*/g,'/');if(seen[k]){dupIds[r.id]=1;return}seen[k]=1;out.push(r);
+    });
+    return out;
+  }
+  function ensureTail(){if(!rows.length||cleanLine(rows[rows.length-1].name))rows.push(newRow())}
+
+  var CLEAR='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M6.5 6.5l7 7M13.5 6.5l-7 7" stroke="var(--panel)" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  var PLUS='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  function drawList(focusIdx){
+    ensureTail();guests();
+    var active=document.activeElement,keep=active&&active.closest&&active.closest('.grow')?+active.closest('.grow').dataset.id:null;
+    glist.textContent='';
+    rows.forEach(function(r,i){
+      var li=document.createElement('li');li.className='grow';li.dataset.id=r.id;
+      var has=!!cleanLine(r.name);if(has)li.classList.add('has');if(dupIds[r.id])li.classList.add('dup');if(i===cur&&has)li.classList.add('cur');
+      var num=document.createElement('span');num.className='gnum';num.textContent=has?ar(i+1):'';
+      var main=document.createElement('div');main.className='gmain';
+      var f=document.createElement('div');f.className='gfield';
+      var inp=document.createElement('input');inp.type='text';inp.dir='rtl';inp.value=r.name;
+      inp.setAttribute('autocomplete','off');inp.setAttribute('autocorrect','off');inp.setAttribute('autocapitalize','off');inp.spellcheck=false;
+      inp.enterKeyHint='next';inp.setAttribute('enterkeyhint','next');
+      inp.placeholder=i===0?'اكتب اسم المدعو':'أضف اسمًا آخر';
+      inp.setAttribute('aria-label','اسم المدعو رقم '+ar(i+1));
+      var x=document.createElement('button');x.type='button';x.className='gclear';x.innerHTML=CLEAR;x.setAttribute('aria-label','مسح الاسم');
+      f.appendChild(inp);f.appendChild(x);
+      var t=document.createElement('button');t.type='button';t.className='gtitle';
+      var tt=titleOf(r.picks);
+      if(tt){t.classList.add('set');t.textContent=tt}else{t.innerHTML=PLUS+'<span>إضافة لقب</span>'}
+      t.setAttribute('aria-label',tt?'اللقب: '+tt+'، اضغط للتغيير':'إضافة لقب');
+      var d=document.createElement('span');d.className='gdup';d.textContent='اسم مكرر — لن تُحفظ له بطاقة ثانية';
+      main.appendChild(f);main.appendChild(t);main.appendChild(d);
+      li.appendChild(num);li.appendChild(main);glist.appendChild(li);
+
+      inp.addEventListener('focus',function(){if(cleanLine(r.name)&&cur!==i){cur=i;markCur();render(ctx,previewText());updateUI()}});
+      inp.addEventListener('input',function(){
+        r.name=inp.value;var had=li.classList.contains('has'),now=!!cleanLine(r.name);
+        if(had!==now||i===rows.length-1){var pos=inp.selectionStart;drawList();var ni=glist.querySelector('[data-id="'+r.id+'"] input');if(ni){ni.focus();try{ni.setSelectionRange(pos,pos)}catch(e){}}}
+        cur=i;changed(true);
+      });
+      inp.addEventListener('keydown',function(e){
+        if(e.key!=='Enter')return;e.preventDefault();
+        if(!cleanLine(r.name)){inp.blur();return}
+        var next=glist.querySelectorAll('.grow input')[i+1];
+        if(next){next.focus();next.scrollIntoView({block:'center',behavior:'smooth'})}
+      });
+      inp.addEventListener('blur',function(){
+        // An emptied row goes away once you leave it (the last row always stays, ready for a name).
+        setTimeout(function(){
+          if(!cleanLine(r.name)&&rows.indexOf(r)<rows.length-1&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('[data-id="'+r.id+'"]'))){
+            rows.splice(rows.indexOf(r),1);if(cur>=rows.length)cur=0;drawList();changed();
+          }
+        },150);
+      });
+      // Pasting several lines fills several rows.
+      inp.addEventListener('paste',function(e){
+        var txt=(e.clipboardData||window.clipboardData);txt=txt&&txt.getData('text');
+        if(!txt||!/\n/.test(txt.trim()))return;
+        e.preventDefault();
+        var parts=txt.split(/\r?\n/).map(cleanLine).filter(Boolean);
+        var start=rows.indexOf(r);r.name=cleanLine(r.name)?r.name:parts.shift();
+        parts.forEach(function(p,k){rows.splice(start+1+k,0,newRow(p))});
+        drawList();changed();
+        var all=glist.querySelectorAll('.grow input');var last=all[all.length-1];if(last)last.focus();
+      });
+      x.addEventListener('mousedown',function(e){e.preventDefault()});
+      x.onclick=function(){r.name='';r.picks=['','',''];inp.value='';drawList();var ni=glist.querySelector('[data-id="'+r.id+'"] input');if(ni)ni.focus();changed()};
+      t.onclick=function(){cur=i;markCur();openSheet(r)};
+    });
+    if(focusIdx!=null){var all=glist.querySelectorAll('.grow input');if(all[focusIdx])all[focusIdx].focus()}
+  }
+  function markCur(){[].forEach.call(glist.children,function(li,k){li.classList.toggle('cur',k===cur&&li.classList.contains('has'))})}
+  function previewText(){var r=rows[cur];if(!r||!compose(r)){var g=guests();r=g[0]}return r?compose(r):''}
+
+  // ---------- the title sheet (slides up, like iOS) ----------
+  var sheet=$('tsheet'),sheetRow=null,lastFocusS=null;
+  var steps=[].slice.call(document.querySelectorAll('#tsheet .step[data-group]'));
   function paint(){
+    var p=sheetRow?sheetRow.picks:['','',''],sy=p[0]==='السيد';
     steps.forEach(function(st,g){
-      var off=g>0&&sayed();
-      st.classList.toggle('off',off);
+      var off=g>0&&sy;st.classList.toggle('off',off);
       [].forEach.call(st.querySelectorAll('.chip'),function(c){
-        var on=!off&&c.getAttribute('data-v')===picks[g];
+        var on=!off&&c.getAttribute('data-v')===p[g];
         c.setAttribute('aria-checked',on?'true':'false');c.setAttribute('aria-pressed',on?'true':'false');c.disabled=off;
       });
     });
+    if(sheetRow){var tt=compose(sheetRow);$('tFor').innerHTML='';var s=document.createElement('span');s.textContent='على البطاقة: ';var b=document.createElement('b');b.textContent=tt;$('tFor').appendChild(s);$('tFor').appendChild(b)}
+    $('tAll').hidden=guests().length<2;$('tAll').disabled=!(sheetRow&&sheetRow.picks.some(Boolean));
   }
   steps.forEach(function(st,g){
     var box=st.querySelector('.chips');
     GROUPS[g].forEach(function(v){
       var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('role','radio');
       b.setAttribute('data-v',v);b.textContent=v;
-      b.onclick=function(){picks[g]=(picks[g]===v)?'':v;if(g===0&&picks[0]==='السيد'){picks[1]='';picks[2]=''}paint();changed()};
+      b.onclick=function(){
+        if(!sheetRow)return;var p=sheetRow.picks;
+        p[g]=(p[g]===v)?'':v;if(g===0&&p[0]==='السيد'){p[1]='';p[2]=''}
+        paint();render(ctx,compose(sheetRow));
+      };
       box.appendChild(b);
     });
   });
-  paint();
-  function titleText(){return picks.filter(Boolean).join(' ')}
-
-  // A line with its own «/» keeps its own title; otherwise the chosen titles go before the name.
-  function compose(raw){
-    raw=(raw||'').trim();if(!raw)return '';
-    if(raw.indexOf('/')>=0)return raw.split('/').map(function(s){return s.trim()}).filter(Boolean).join(' / ');
-    var tt=titleText();return (tt?tt+' / ':'')+raw;
-  }
-  // Pasted lists often carry «1.», «١-», «•», «-» or invisible characters; strip them, and skip repeated names.
-  var dupCount=0;
-  function cleanLine(s){
-    return s.replace(/[​-‏‪-‮⁦-⁩﻿]/g,'')
-            .replace(/^\s*(?:[\-–—•·*▪◦]+|[0-9٠-٩۰-۹]+\s*[.)\-–:،]+|[0-9٠-٩۰-۹]+\s+(?=[؀-ۿ]))\s*/,'')
-            .replace(/\s+/g,' ').trim();
-  }
-  function batchNames(){
-    var seen={},out=[];dupCount=0;
-    namesEl.value.split(/\n+/).forEach(function(s){
-      s=cleanLine(s);if(!s)return;
-      var k=s.replace(/\s*\/\s*/g,'/');if(seen[k]){dupCount++;return}seen[k]=1;out.push(s);
-    });
-    return out;
-  }
-  function hasInput(){return mode==='one'?!!nameEl.value.trim():batchNames().length>0}
-  function previewText(){var n=batchNames();if(sel>=n.length)sel=0;return mode==='one'?compose(nameEl.value):compose(n[sel]||'')}
+  function openSheet(r){lastFocusS=document.activeElement;if(lastFocusS&&lastFocusS.blur)lastFocusS.blur();sheetRow=r;paint();sheet.hidden=false;document.body.style.overflow='hidden';render(ctx,compose(r))}
+  function closeSheet(){sheet.hidden=true;document.body.style.overflow='';sheetRow=null;drawList();changed()}
+  $('tDone').onclick=closeSheet;
+  sheet.addEventListener('click',function(e){if(e.target===sheet)closeSheet()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeSheet()});
+  $('tAll').onclick=function(){
+    if(!sheetRow)return;var p=sheetRow.picks.slice();
+    if(!p.some(Boolean)){closeSheet();return}
+    var n=0;rows.forEach(function(r){if(r!==sheetRow&&cleanLine(r.name)&&!r.picks.some(Boolean)){r.picks=p.slice();n++}});
+    msg.textContent=n?'أُضيف اللقب «'+titleOf(p)+'» إلى '+(n===1?'اسم واحد':n===2?'اسمين':ar(n)+(n%100>=3&&n%100<=10?' أسماء':' اسمًا'))+' بلا لقب.':'كل الأسماء لها لقب بالفعل.';
+    closeSheet();
+  };
 
   // ---------- drawing ----------
   function lines(c,t,size,maxW){
@@ -298,6 +413,7 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;cursor:zoom-in;bo
     ls.forEach(function(l,i){c.fillText(l,W/2,y0+i*bk.lh)});
   }
 
+
   // ---------- files ----------
   function safeName(t){return (t||'').replace(/[\\\/:*?"<>|#&']/g,'').replace(/\s+/g,' ').trim().slice(0,60)}
   function dataToBytes(d){var bin=atob(d.split(',')[1]),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}
@@ -330,20 +446,21 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;cursor:zoom-in;bo
     });
   }
 
-  // ---------- batch: cards are prepared in the background, so one tap can save them all ----------
+
+  // ---------- cards are prepared in the background, so one tap can save them all ----------
   var prep={key:'',files:[],busy:false},prepTimer=null;
-  function batchKey(){return titleText()+'|'+batchNames().slice(0,MAX_BATCH).join('\n')}
+  function batchKey(){return guests().slice(0,MAX_BATCH).map(compose).join('\n')}
   function schedulePrep(){
     clearTimeout(prepTimer);prep.files=[];prep.key='';
-    if(mode!=='many'||!ready||!batchNames().length){updateUI();return}
+    if(!ready||guests().length<2){prep.busy=false;updateUI();return}
     prep.busy=true;updateUI();
     prepTimer=setTimeout(function(){
-      var key=batchKey(),names=batchNames().slice(0,MAX_BATCH),files=[],i=0;
+      var key=batchKey(),gs=guests().slice(0,MAX_BATCH),files=[],i=0;
       (function next(){
         if(key!==batchKey())return;                 // the list changed meanwhile; a new run is coming
-        if(i>=names.length){prep={key:key,files:files,busy:false};updateUI();return}
-        render(bctx,compose(names[i]));files.push(cardFile(bcv,names[i]));i++;
-        bPng.textContent='جارٍ تجهيز البطاقات… ('+ar(i)+' من '+ar(names.length)+')';
+        if(i>=gs.length){prep={key:key,files:files,busy:false};updateUI();return}
+        render(bctx,compose(gs[i]));files.push(cardFile(bcv,cleanLine(gs[i].name)));i++;
+        bPng.textContent='جارٍ تجهيز البطاقات… ('+ar(i)+' من '+ar(gs.length)+')';
         setTimeout(next,0);
       })();
     },450);
@@ -351,78 +468,52 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;cursor:zoom-in;bo
 
   // ---------- page state ----------
   function updateUI(){
-    var n=batchNames().length,empty=!ready||!hasInput();
-    bPng.classList.toggle('empty',empty||(mode==='many'&&prep.busy));
-    if(empty)bPng.textContent=mode==='one'?'اكتب اسم المدعو أولًا':'اكتب أسماء المدعوين أولًا';
-    else if(mode==='one')bPng.textContent='حفظ في الصور';
+    var g=guests(),n=g.length,empty=!ready||!n,many=n>1,dups=Object.keys(dupIds).length;
+    bPng.classList.toggle('empty',empty||(many&&prep.busy));
+    if(empty)bPng.textContent='اكتب اسم المدعو أولًا';
+    else if(!many)bPng.textContent='حفظ في الصور';
     else if(prep.busy){if(bPng.textContent.indexOf('جارٍ')<0)bPng.textContent='جارٍ تجهيز البطاقات…'}
     else bPng.textContent='حفظ كل البطاقات ('+ar(Math.min(n,MAX_BATCH))+')';
-    bPdf.disabled=empty||(mode==='many'&&prep.busy);
-    countEl.textContent=n?('عدد الأسماء: '+ar(n)+(dupCount?(dupCount===1?' — تم تجاهل اسم مكرر':' — تم تجاهل '+ar(dupCount)+' أسماء مكررة'):'')+(n>MAX_BATCH?' — سيُحفظ أول '+ar(MAX_BATCH)+' فقط في كل مرة':'')):'';
-    $('pvLabel').textContent=mode==='many'&&n?('معاينة البطاقة رقم '+ar(sel+1)):'معاينة البطاقة';
+    bPdf.disabled=empty||(many&&prep.busy);
+    countEl.textContent=n?(cards(n)+(dups?' • تم تجاهل '+(dups===1?'اسم مكرر':ar(dups)+' أسماء مكررة'):'')+(n>MAX_BATCH?' • يُحفظ أول '+ar(MAX_BATCH)+' في كل مرة':'')):'';
+    var ri=rows[cur]&&compose(rows[cur])?g.indexOf(rows[cur]):0;
+    $('pvLabel').textContent=many?('معاينة البطاقة '+ar(ri+1)+' من '+ar(n)):'معاينة البطاقة';
+    if(iosHint)iosHint.innerHTML=many?'بعد الضغط ستظهر قائمة، اختر منها <strong>«حفظ الصور»</strong> لحفظها كلها مرة واحدة.':'بعد الضغط ستظهر قائمة، اختر منها <strong>«حفظ الصورة»</strong>.';
     if(empty&&!doneEl.hidden)hideDone();
   }
-  function changed(){if(mode==='many')buildList();render(ctx,previewText());if(!doneEl.hidden)hideDone();if(mode==='many')schedulePrep();else updateUI();saveDraft()}
+  function changed(typing){
+    if(!typing)markCur();
+    guests();[].forEach.call(glist.children,function(li){li.classList.toggle('dup',!!dupIds[+li.dataset.id])});
+    render(ctx,previewText());if(!doneEl.hidden)hideDone();schedulePrep();saveDraft();
+  }
   function hideDone(){doneEl.hidden=true;if(isIOS&&iosHint)iosHint.hidden=false}
   function showDone(text,againLabel){clearDraft();doneText.textContent=text;againBtn.textContent=againLabel;doneEl.hidden=false;if(iosHint)iosHint.hidden=true;msg.textContent=''}
-  function setMode(m){
-    mode=m;sel=0;$('modeOne').setAttribute('aria-pressed',m==='one');$('modeMany').setAttribute('aria-pressed',m==='many');
-    $('boxOne').hidden=m!=='one';$('boxMany').hidden=m!=='many';
-    // Single card: titles come after the name. Batch: they become a setting above the list, applied to everyone.
-    var tb=$('boxTitles');if(m==='many')$('boxMany').before(tb);else $('boxOne').after(tb);
-    $('titlesLbl').innerHTML=m==='one'?'اللقب <span class="opt">(اختياري)</span>':'لقب يُضاف إلى الجميع <span class="opt">(اختياري)</span>';
-    $('titlesHint').textContent=m==='one'?'اضغط على اللقب لاختياره، واضغط عليه مرة أخرى لإلغائه.':'يُضاف إلى كل الأسماء في القائمة، إلا من كتبت له لقبًا خاصًا مع «/».';
-    if(iosHint)iosHint.innerHTML=m==='one'?'بعد الضغط ستظهر قائمة، اختر منها <strong>«حفظ الصورة»</strong>.':'بعد الضغط ستظهر قائمة، اختر منها <strong>«حفظ الصور»</strong> لحفظها كلها مرة واحدة.';
-    msg.textContent='';hideDone();changed();
-  }
+
   // ---------- remember unsaved work on this phone (until it is saved) ----------
-  var DKEY='inv-draft-v1',saveT=null,restoring=false;
+  var DKEY='inv-draft-v2',saveT=null;
   function saveDraft(){
-    if(restoring)return;clearTimeout(saveT);
+    clearTimeout(saveT);
     saveT=setTimeout(function(){try{
-      if(!nameEl.value.trim()&&!namesEl.value.trim())localStorage.removeItem(DKEY);
-      else localStorage.setItem(DKEY,JSON.stringify({mode:mode,name:nameEl.value,names:namesEl.value,picks:picks}));
+      var data=rows.filter(function(r){return cleanLine(r.name)}).map(function(r){return {n:r.name,p:r.picks}});
+      if(!data.length)localStorage.removeItem(DKEY);else localStorage.setItem(DKEY,JSON.stringify(data));
     }catch(e){}},300);
   }
-  function clearDraft(){clearTimeout(saveT);try{localStorage.removeItem(DKEY)}catch(e){}}
+  function clearDraft(){clearTimeout(saveT);try{localStorage.removeItem(DKEY);localStorage.removeItem('inv-draft-v1')}catch(e){}}
   function restoreDraft(){
     try{
-      var d=JSON.parse(localStorage.getItem(DKEY)||'null');if(!d||typeof d!=='object')return false;
-      restoring=true;
-      nameEl.value=typeof d.name==='string'?d.name:'';namesEl.value=typeof d.names==='string'?d.names:'';
-      if(Array.isArray(d.picks))picks=[0,1,2].map(function(g){var v=d.picks[g];return GROUPS[g].indexOf(v)>=0?v:''});
-      paint();if(d.mode==='many')setMode('many');
-      restoring=false;
-      return !!(nameEl.value.trim()||namesEl.value.trim());
-    }catch(e){restoring=false;return false}
-  }
-
-  $('modeOne').onclick=function(){setMode('one')};
-  $('modeMany').onclick=function(){setMode('many')};
-  nameEl.addEventListener('input',changed);
-  namesEl.addEventListener('input',changed);
-  // On the phone keyboard, «تم» / Enter saves straight away (single card).
-  nameEl.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();nameEl.blur();bPng.click()}});
-
-  // ---------- batch checklist: every card exactly as it will appear ----------
-  var listEl=$('checklist'),checkWrap=$('checkWrap');
-  function buildList(){
-    if(!true){checkWrap.hidden=true;return}
-    var names=batchNames().slice(0,MAX_BATCH);
-    if(sel>=names.length)sel=0;
-    checkWrap.hidden=!names.length;
-    listEl.textContent='';
-    names.forEach(function(raw,i){
-      var li=document.createElement('li'),b=document.createElement('button'),n=document.createElement('span'),t=document.createElement('span');
-      b.type='button';n.className='n';n.textContent=ar(i+1)+'.';t.textContent=compose(raw);
-      b.appendChild(n);b.appendChild(t);
-      if(i===sel)b.setAttribute('aria-current','true');
-      b.onclick=function(){
-        sel=i;[].forEach.call(listEl.querySelectorAll('button'),function(x,k){x.setAttribute('aria-current',k===i?'true':'false')});
-        render(ctx,previewText());updateUI();cv.scrollIntoView({block:'start',behavior:'smooth'});
-      };
-      li.appendChild(b);listEl.appendChild(li);
-    });
+      var d=JSON.parse(localStorage.getItem(DKEY)||'null'),out=[];
+      if(Array.isArray(d))d.forEach(function(x){if(x&&typeof x.n==='string'&&cleanLine(x.n)){var p=[0,1,2].map(function(g){var v=Array.isArray(x.p)?x.p[g]:'';return GROUPS[g].indexOf(v)>=0?v:''});out.push(newRow(x.n,p))}});
+      else{ // a list saved by the earlier version of the page
+        var o=JSON.parse(localStorage.getItem('inv-draft-v1')||'null');
+        if(o&&typeof o==='object'){
+          var pk=Array.isArray(o.picks)?[0,1,2].map(function(g){return GROUPS[g].indexOf(o.picks[g])>=0?o.picks[g]:''}):['','',''];
+          var src=o.mode==='many'?(o.names||''):(o.name||'');
+          String(src).split(/\n+/).map(cleanLine).filter(Boolean).forEach(function(s){out.push(newRow(s,pk))});
+        }
+      }
+      if(out.length){rows=out;return true}
+    }catch(e){}
+    return false;
   }
 
   // ---------- tap the card to see it full screen ----------
@@ -446,9 +537,11 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;cursor:zoom-in;bo
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!viewer.hidden)closeViewer()});
 
-  function focusField(){
-    var f=mode==='one'?nameEl:namesEl;
-    f.scrollIntoView({block:'center',behavior:'smooth'});f.focus({preventScroll:true});
+
+  function focusFirst(){
+    var all=glist.querySelectorAll('.grow input'),f=all[0];
+    for(var k=0;k<all.length;k++){if(!all[k].value.trim()){f=all[k];break}}
+    if(f){f.scrollIntoView({block:'center',behavior:'smooth'});f.focus({preventScroll:true})}
   }
 
   // ---------- saving ----------
@@ -456,33 +549,34 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;cursor:zoom-in;bo
   bPng.onclick=function(){
     msg.textContent='';
     if(!ready)return;
-    if(!hasInput()){focusField();return}
-    if(mode==='one')return saveOne();
+    var g=guests();
+    if(!g.length){focusFirst();return}
+    if(g.length===1)return saveOne(g[0]);
     if(prep.busy||prep.key!==batchKey()){msg.textContent='لحظة… البطاقات قيد التجهيز.';return}
     saveMany();
   };
-  function saveOne(){
-    var raw=nameEl.value;
+  function saveOne(r){
+    var raw=cleanLine(r.name);
     if(isIOS){
       var f=null;
-      try{if(navigator.share&&navigator.canShare){render(ctx,compose(raw));f=cardFile(cv,raw);if(!navigator.canShare({files:[f]}))f=null}}catch(e){f=null}
+      try{if(navigator.share&&navigator.canShare){render(ctx,compose(r));f=cardFile(cv,raw);if(!navigator.canShare({files:[f]}))f=null}}catch(e){f=null}
       if(f){
-        navigator.share({files:[f]}).then(function(){showDone('✓ تم حفظ البطاقة في «الصور»','بطاقة جديدة لمدعو آخر')}).catch(function(e){
+        navigator.share({files:[f]}).then(function(){showDone('✓ تم حفظ البطاقة في «الصور»','قائمة جديدة')}).catch(function(e){
           msg.textContent=(e&&e.name==='AbortError')?'لم تُحفظ البطاقة. اضغط الزر مرة أخرى ثم اختر «حفظ الصورة».':'تعذّر الحفظ. افتح الرابط في متصفح Safari ثم اضغط الزر.';
         });
         return;
       }
       if(!inClaude){msg.textContent='هذا المتصفح لا يسمح بالحفظ في الصور. افتح الرابط في متصفح Safari ثم اضغط الزر.';return}
     }
-    render(ctx,compose(raw));
-    cv.toBlob(function(b){download(b,'دعوة - '+safeName(raw)+'.png').then(function(){showDone('✓ تم حفظ البطاقة','بطاقة جديدة لمدعو آخر')},failMsg)},'image/png');
+    render(ctx,compose(r));
+    cv.toBlob(function(b){download(b,'دعوة - '+safeName(raw)+'.png').then(function(){showDone('✓ تم حفظ البطاقة','قائمة جديدة')},failMsg)},'image/png');
   }
   function saveMany(){
     var files=prep.files,n=files.length;
     if(isIOS){
       var ok=false;try{ok=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:files}))}catch(e){}
       if(ok){
-        navigator.share({files:files}).then(function(){showDone('✓ تم حفظ '+cards(n)+' في «الصور»','مجموعة جديدة')}).catch(function(e){
+        navigator.share({files:files}).then(function(){showDone('✓ تم حفظ '+cards(n)+' في «الصور»','قائمة جديدة')}).catch(function(e){
           msg.textContent=(e&&e.name==='AbortError')?'لم تُحفظ البطاقات. اضغط الزر مرة أخرى ثم اختر «حفظ الصور».':'تعذّر الحفظ. افتح الرابط في متصفح Safari ثم اضغط الزر.';
         });
         return;
@@ -491,7 +585,7 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;cursor:zoom-in;bo
     }
     var i=0;msg.textContent='جارٍ تحميل البطاقات…';
     (function next(){
-      if(i>=n){showDone('✓ تم تحميل '+cards(n),'مجموعة جديدة');return}
+      if(i>=n){showDone('✓ تم تحميل '+cards(n),'قائمة جديدة');return}
       download(files[i],files[i].name).then(function(){i++;setTimeout(next,450)},failMsg);
     })();
   }
@@ -500,9 +594,10 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;cursor:zoom-in;bo
     msg.textContent=c==='declined'?'تم إلغاء التحميل.':c==='host_unavailable'?'لا يمكن الحفظ هنا. افتح الرابط في المتصفح (Safari أو Chrome).':'تعذّر التحميل. حاول مرة أخرى.';
   }
   bPdf.onclick=function(){
-    if(mode==='one'){
-      render(ctx,compose(nameEl.value));
-      download(pdfFrom([dataToBytes(cv.toDataURL('image/jpeg',0.95))],W,H),'دعوة - '+safeName(nameEl.value)+'.pdf').catch(failMsg);
+    var g=guests();if(!g.length)return;
+    if(g.length===1){
+      render(ctx,compose(g[0]));
+      download(pdfFrom([dataToBytes(cv.toDataURL('image/jpeg',0.95))],W,H),'دعوة - '+safeName(cleanLine(g[0].name))+'.pdf').catch(failMsg);
       return;
     }
     if(prep.busy||prep.key!==batchKey())return;
@@ -512,9 +607,8 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;cursor:zoom-in;bo
   };
   againBtn.onclick=function(){
     hideDone();msg.textContent='';
-    if(mode==='one')nameEl.value='';else namesEl.value='';
-    picks=['','',''];paint();changed();
-    window.scrollTo({top:0,behavior:'smooth'});setTimeout(focusField,350);
+    rows=[];cur=0;drawList();changed();
+    window.scrollTo({top:0,behavior:'smooth'});setTimeout(focusFirst,350);
   };
 
   var barEl=document.querySelector('.bar');
@@ -554,7 +648,9 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;cursor:zoom-in;bo
     sheet.addEventListener('click',function(e){if(e.target===sheet)sheet.hidden=true});
   })();
 
+
   var restored=restoreDraft();
+  drawList();
   if(restored)msg.textContent='أعدنا ما كتبته في المرة السابقة.';
   fontReady.then(function(){bg.onload=function(){ready=true;changed()};bg.src=IMG});
   render(ctx,'');updateUI();
